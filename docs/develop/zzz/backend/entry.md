@@ -19,7 +19,7 @@ uv run python -m zzz_od.backend.entry.server --host 127.0.0.1 --port 23001
 1. 创建 `ZContext()`。
 2. 创建 `ZzzBackendContext(ctx)`。
 3. `await backend.start()` 在线程池中执行同步初始化。
-4. 注册 MCP `/mcp` 和 HTTP 路由（`/health`、`/game/*`，含应用运行与自定义 op 端点，详见路由总览）。
+4. 注册 MCP `/mcp` 和 HTTP 路由（`/health`、`/game/*`，含应用运行与自定义 op 端点，详见路由总览），并在 app 最外层套访问守卫（见「访问守卫」）。
 5. `uvicorn.serve` 监听本机端口。
 6. 关闭时调用 `backend.shutdown()`。
 
@@ -57,6 +57,25 @@ CLI 参数：
 - `--host`：默认 `127.0.0.1`。
 - `--port`：默认 `23001`。
 
+环境变量：
+
+- `OD_BACKEND_TOKEN`：访问令牌，不设置则不启用令牌校验（见「访问守卫」）。
+
+## 访问守卫
+
+server 能启动游戏、跑自动化、读截图，所以全部端点（MCP `/mcp` 与 HTTP `/health`、`/game/*`）在进入路由前先过同一个访问守卫（`entry/access_guard.py` 的 `AccessGuardMiddleware`，由 `create_app` 套在 app 最外层）：
+
+| 规则 | 何时启用 | 放行条件 | 拒绝响应 |
+|---|---|---|---|
+| 来源校验 | 监听本机回环地址（默认） | `Host` 是本机地址；`Origin` 存在时是本机页面；不带 `Origin` 的请求未被浏览器标为跨站 | 421（Host）/ 403（Origin、跨站） |
+| 令牌校验 | 设置了环境变量 `OD_BACKEND_TOKEN` | 请求带 `Authorization: Bearer <令牌>`；`/health` 例外（GUI 与脚本判活用，不含游戏信息） | 401 |
+
+- 来源校验挡的是浏览器：网页可以向本机端口发跨站请求，不需要读到响应就能触发有副作用的端点。MCP SDK 的内置保护只覆盖 `/mcp`，`custom_route` 挂的端点靠守卫补齐同一口径。
+- 令牌校验挡的是不知道令牌的本机程序。令牌放项目根 `.env`（已 gitignore），server 与 GUI 都经 `--env-file .env` 读到同一个值。
+- 监听非本机地址（`--host` 不是回环地址）时必须设置令牌，否则拒绝启动。
+- 拒绝响应体统一为 `{"error": 原因}`，同时在 server 日志记一条警告；令牌本身不进日志。
+- 项目内的调用方（脚本 / GUI 页面）访问 `/health` 以外的端点时，用 `access_guard` 里的 `build_auth_headers(read_token_from_env())` 取请求标头，不自己拼。
+
 ## GUI 启动
 
 GUI 的「开发工具 -> MCP 服务」页面提供本机 server 管理：
@@ -66,7 +85,7 @@ GUI 的「开发工具 -> MCP 服务」页面提供本机 server 管理：
 - 停止 / 重启：查找并管理 `zzz_od.backend.entry.server` 进程。
 - 日志：`.debug/zzz_od_mcp/main_server.log`，默认关闭 uvicorn access log，避免状态轮询刷屏。
 - MCP 地址：`http://127.0.0.1:<port>/mcp`。
-- 当前运行状态：请求 `http://127.0.0.1:<port>/game/status`。
+- 当前运行状态：请求 `http://127.0.0.1:<port>/game/status`（设置了访问令牌时带令牌标头）。
 
 页面会低频轮询 `/game/status`，并尾读 `.debug/zzz_od_mcp/main_server.log` 到消息框；这些日志只用于 GUI 展示，不通过 MCP tool 返回给 agent。GUI 会过滤自身轮询、`GET /mcp` 探测和 Windows 连接重置这类噪音，并限制消息框保留行数，避免长时间打开后卡顿。
 
@@ -74,10 +93,10 @@ GUI 的「开发工具 -> MCP 服务」页面提供本机 server 管理：
 
 ## 接入 MCP 客户端
 
-主 server 是标准 streamable-http，任何 MCP 客户端都可挂载；先按上文启动本机 server，再在客户端新增服务器（只支持 streamable HTTP，不是 STDIO；本机接口无鉴权，不需要 token / 标头）：
+主 server 是标准 streamable-http，任何 MCP 客户端都可挂载；先按上文启动本机 server，再在客户端新增服务器（只支持 streamable HTTP，不是 STDIO；未设置访问令牌时不需要 token / 标头，设置了则客户端每个请求都要带 `Authorization: Bearer <令牌>`，见「访问守卫」）：
 
-- **Claude Code**：`claude mcp add --transport http zzz_od http://127.0.0.1:23001/mcp`
-- **Codex GUI**：名称 `zzz_od`、类型 `Streamable HTTP`、URL `http://127.0.0.1:23001/mcp`，令牌 / 标头 / 启动命令留空（界面要求 JSON 时标头填 `{}`）
+- **Claude Code**：`claude mcp add --transport http zzz_od http://127.0.0.1:23001/mcp`；设置了访问令牌时追加 `--header "Authorization: Bearer <令牌>"`
+- **Codex GUI**：名称 `zzz_od`、类型 `Streamable HTTP`、URL `http://127.0.0.1:23001/mcp`，启动命令留空；未设置访问令牌时令牌 / 标头也留空（界面要求 JSON 时标头填 `{}`），设置了则把令牌填进令牌栏或 `Authorization` 标头
 
 MCP 客户端只负责连接已启动的 server；启动 / 停止 / 重启由 GUI「MCP 服务」页、命令行或 `tools\mcp\start_mcp_server.ps1` 负责。
 

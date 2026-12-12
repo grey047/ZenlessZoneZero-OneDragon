@@ -35,6 +35,7 @@ from one_dragon_qt.widgets.setting_card.multi_push_setting_card import (
 from one_dragon_qt.widgets.setting_card.push_setting_card import PushSettingCard
 from one_dragon_qt.widgets.setting_card.text_setting_card import TextSettingCard
 from one_dragon_qt.widgets.vertical_scroll_interface import VerticalScrollInterface
+from zzz_od.backend.entry.access_guard import build_auth_headers, read_token_from_env
 from zzz_od.context.zzz_context import ZContext
 
 DEFAULT_MCP_PORT = 23001
@@ -120,7 +121,9 @@ def _probe_server(port: int) -> tuple[bool, str]:
 def _query_run_status(port: int) -> str:
     """读取 server 当前运行状态，格式化成适合 SettingCard 展示的一行文本。"""
     try:
-        with urllib.request.urlopen(_status_url(port), timeout=2) as resp:
+        # server 配了访问令牌时，除 /health 外的端点都要带令牌标头；GUI 与 server 读同一个环境变量。
+        request = urllib.request.Request(_status_url(port), headers=build_auth_headers(read_token_from_env()))
+        with urllib.request.urlopen(request, timeout=2) as resp:
             data = json.loads(resp.read().decode('utf-8'))
     except urllib.error.URLError:
         return '服务未连接'

@@ -131,7 +131,7 @@ MCP 与 HTTP 只做传输适配：
 
 ## 进程模型
 
-- `entry/server.py` 是 headless server 入口，会创建独立 `ZContext`。
+- `entry/server.py` 是 headless server 入口，会创建独立 `ZContext`；装配 app 时在最外层套访问守卫（`entry/access_guard.py`），MCP 与 HTTP 全部端点经同一套放行规则，规则见 [entry.md](entry.md) 的「访问守卫」。
 - GUI 主程序仍是另一个入口；「开发工具 -> MCP 服务」页面启动的是本机 server 子进程。
 - 当前只保证同一 backend 进程内的运行互斥；GUI 主进程与外置 server 子进程之间不做跨进程互斥。
 

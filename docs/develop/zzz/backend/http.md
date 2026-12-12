@@ -27,6 +27,7 @@
 
 要点：
 
+- 所有端点先过访问守卫（本机来源校验 + 可选的令牌校验），规则见 [entry.md](entry.md) 的「访问守卫」；设置了访问令牌时，`/health` 以外的请求要带 `Authorization: Bearer <令牌>` 标头，否则返回 401。
 - `routes.py` 放基础 game handler 与总注册入口；`service_routes.py` 放应用运行、自定义 op 和 `/health` 这组服务端点。
 - 处理器调 backend 走 `asyncio.to_thread`；`BackendNotReadyError` 统一返回 503 JSON，`/game/analyze` 另捕获 `AnalyzeScreenError` 同返 503（backend 失败走异常通道，成功响应体不含 success/error 机制字段）。
 - run 类端点的并发拒绝响应用 `backend.run_refusal_response(hint)` 统一构造（`{started: false, error, source, hint}`，与 MCP 侧的 `RunStartRefusedError` 异常同文案）；`ScreenInfoError` 与 `ConfigError` 仅 MCP 通道（HTTP 无 area / config 端点）。
