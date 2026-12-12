@@ -37,7 +37,7 @@
 
 它初始化之后自带这些约定,测试不用自己再做一遍:
 
-- 不启动全系统的鼠标键盘监听,不初始化遥测。
+- 不启动全系统的鼠标键盘监听。
 - 模型、环境、推送三个共用配置只驻内存。测试里改它们,不会写进 `config/` 下的真实文件。
 - 测试进程的代理固定是「无」,不随本机的环境配置变化。
 - 有 DirectML(Windows 上让显卡跑模型计算的接口)时识别用显卡;整个会话只加载一次模型。
@@ -86,7 +86,6 @@
 | 1 | 日志隔离放在哪 | 单独放测试仓根目录的 `conftest.py`,只用标准库 | 本项目 `ctx.init()` 一进来就把日志器设成调试级,导入期设的级别会被冲掉,降噪要锁在处理器上。隔离排在内层 conftest 的导入之前,每行导入都违反代码检查的 E402 规则 | `conftest.py` 第 53 到 95 行,写在内层 conftest 的导入期 |
 | 2 | 测试日志默认去哪 | 写到标准错误,级别锁在警告;设 `ZZZ_TEST_LOG_FILE` 才写 `.log/test.log` | 本项目 `ctx.init()` 出错时只打一条错误日志然后正常返回,不输出到标准错误就看不到这条错误 | `conftest.py` 第 83 到 89 行,挂空处理器,日志哪都不去;逃生口是 `SR_TEST_LOG_FILE` |
 | 3 | 输入监听 | 把 `_start_btn_listener` 覆盖成空操作 | 本项目的监听在 `init()` 最后一步才启动,构造完就停等于没摘 | `conftest.py` 第 177 行,测试上下文构造完之后调 `btn_listener.stop()` |
-| 4 | 遥测 | 把 `init_others` 覆盖成空操作 | 本项目的 `ZContext.init_others()` 会初始化遥测,向外发一条 `app_launched`。SR 的夹具不走 `ctx.init()`,没有这一步 | 没有对应项 |
 | 5 | 夹具怎么初始化上下文 | 走 `ctx.init()` | 两边框架的初始化入口不同。两边都把 `GhProxyService.update_proxy_url` 临时换成返回 False | `conftest.py` 第 453 到 462 行,`init_by_config()` 加 `load_instance_config()` |
 | 6 | 识别设备 | 在 `ctx.init()` 之前定好设备,整个会话只加载一次模型;设 `ZZZ_TEST_OCR_CPU` 可以强制用处理器 | 本项目的模型在 `init()` 里加载。对照用处理器、回归默认用显卡,失败集合对不上时要用同样的设备重跑 | `conftest.py` 第 477 到 482 行,加载完再切换设备、重载 |
 | 7 | 共用的配置只驻内存 | 模型、环境、推送三个配置的 `file_path` 和 `_write_file_path` 都置空,排在 `ctx.init()` 之前 | `save()` 在 `file_path` 为空时会退回 `_write_file_path`,只置空一个拦不住。本项目夹具还改模型配置,初始化过程中也会改配置 | `conftest.py` 第 492 到 493 行,只把推送和环境两个配置的 `file_path` 置空 |

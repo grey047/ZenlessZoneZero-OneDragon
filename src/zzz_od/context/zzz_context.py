@@ -42,11 +42,6 @@ class ZContext(OneDragonContext):
         return WorldPatrolService(self)
 
     @cached_property
-    def telemetry(self):
-        from zzz_od.telemetry.telemetry_manager import TelemetryManager
-        return TelemetryManager(self)
-
-    @cached_property
     def lost_void(self):
         from zzz_od.application.hollow_zero.lost_void.context.lost_void_context import (
             LostVoidContext,
@@ -136,16 +131,10 @@ class ZContext(OneDragonContext):
         self.compendium_service.reload()  # 快捷手册
         self.auto_battle_context.init_screen_area()  # 自动战斗相关的区域 依赖 ScreenLoader
 
-    def init_others(self) -> None:
-        self.telemetry.initialize()  # 遥测
-
     def after_app_shutdown(self) -> None:
         """
         App关闭后进行的操作 关闭一切可能资源操作
         """
-        if hasattr(self, 'telemetry') and self.telemetry:
-            self.telemetry.shutdown()
-
         # 上层清理依赖框架服务(如 StateRecordService)，必须先于框架清理
         self.withered_domain.after_app_shutdown()
         self.auto_battle_context.after_app_shutdown()

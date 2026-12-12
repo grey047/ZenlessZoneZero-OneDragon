@@ -1436,7 +1436,7 @@ class ZzzBackendContext:
     async def shutdown(self) -> None:
         """关闭服务：在线程池中释放 ``ZContext`` 持有的资源。
 
-        ``ZContext.after_app_shutdown()`` 是同步的清理流程（遥测、战斗上下文、
+        ``ZContext.after_app_shutdown()`` 是同步的清理流程（战斗上下文、
         框架服务等），同样通过 ``asyncio.to_thread`` 避免阻塞事件循环。
         """
         await asyncio.to_thread(self._ctx.after_app_shutdown)

@@ -1,7 +1,7 @@
 import os
 
 from PySide6.QtGui import QImage, Qt
-from PySide6.QtWidgets import QHBoxLayout, QLabel, QVBoxLayout, QWidget
+from PySide6.QtWidgets import QHBoxLayout, QVBoxLayout, QWidget
 from qfluentwidgets import FluentIcon, HyperlinkCard, ImageLabel
 
 from one_dragon.base.operation.one_dragon_env_context import OneDragonEnvContext
@@ -51,7 +51,7 @@ class LikeInterface(VerticalScrollInterface):
         cafe_opt.setFixedHeight(50)
         left_layout.addWidget(cafe_opt)
 
-        # 左侧图片和遥测说明容器
+        # 左侧图片容器
         left_content_widget = QWidget()
         left_content_layout = QVBoxLayout(left_content_widget)
         left_content_layout.setContentsMargins(0, 0, 0, 0)
@@ -65,19 +65,6 @@ class LikeInterface(VerticalScrollInterface):
         img_label.setFixedWidth(250)
         img_label.setFixedHeight(250)
         left_content_layout.addWidget(img_label, alignment=Qt.AlignmentFlag.AlignHCenter)
-
-        # 添加遥测说明文字
-        telemetry_label = QLabel(gt('我们匿名收集你的信息用于改进我们的产品，感谢您的参与！'))
-        telemetry_label.setAlignment(Qt.AlignmentFlag.AlignVCenter)
-        telemetry_label.setStyleSheet("""
-            QLabel {
-                color: #666666;
-                font-size: 12px;
-                padding: 10px;
-                background-color: transparent;
-            }
-        """)
-        left_content_layout.addWidget(telemetry_label)
 
         left_layout.addWidget(left_content_widget)
         left_layout.addStretch(1)
