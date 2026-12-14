@@ -8,7 +8,8 @@ from one_dragon.base.operation.operation_round_result import (
     OperationRoundResult,
     OperationRoundResultEnum,
 )
-from one_dragon.utils import cv2_utils
+from one_dragon.utils import cv2_utils, str_utils
+from one_dragon.utils.i18_utils import gt
 from one_dragon.utils.log_utils import log
 from zzz_od.application.intel_board import intel_board_const
 from zzz_od.application.intel_board.intel_board_config import IntelBoardConfig
@@ -211,14 +212,41 @@ class IntelBoardApp(ZApplication):
         if result.is_success:
             return self.round_success('接取失败')
 
-        return self.round_by_ocr_and_click_with_action(
+        result = self.round_by_ocr_and_click_with_action(
             target_action_list=[
                 ('下一步', OperationRoundResultEnum.WAIT),
                 ('无报酬模式', OperationRoundResultEnum.WAIT),
             ],
             wait_wait=1,
-            retry_wait=1
         )
+        if result.result != OperationRoundResultEnum.RETRY:
+            return result
+
+        return self._click_next_step_in_button_area()
+
+    def _click_next_step_in_button_area(self) -> OperationRoundResult:
+        """只在「下一步」按钮区域内识别并点击按钮，供整屏匹配不到「下一步」时使用。
+
+        整屏识别时，文字检测可能把按钮上的字拆成单字，每一段都达不到整词匹配的相似度。
+        按钮区域内没有其它文字，裁出该区域单独识别，认出「下一步」里的任意一个字即判定按钮在场。
+        复现帧：测试仓 screens/情报板/恶名狩猎委托详情-代行中.webp。
+        """
+        area = self.ctx.screen_loader.get_area('通用-出战', '按钮-下一步')
+        if area is None:
+            return self.round_fail('区域未配置 按钮-下一步')
+
+        ocr_result_list = self.ctx.ocr_service.get_ocr_result_list(
+            image=self.last_screenshot,
+            rect=area.rect,
+        )
+        target = gt('下一步', 'game')
+        for ocr_result in ocr_result_list:
+            # 0.3 对三个字的目标即「至少一个字相同」
+            if str_utils.find_by_lcs(target, ocr_result.data, percent=0.3):
+                self.ctx.controller.click(pos=area.center, pc_alt=area.pc_alt, gamepad_key=area.gamepad_key)
+                return self.round_wait(status=f'按钮区域内识别到 {ocr_result.data}', wait=1)
+
+        return self.round_retry(status='未匹配到目标文本', wait=1)
 
     @node_from(from_name='下一步', status='接取失败')
     @operation_node(name='接取失败')
