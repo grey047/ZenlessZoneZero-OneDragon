@@ -9073,18 +9073,18 @@
         "state": "自定义-动作不打断"
       - "op_name": "按键-普通攻击-松开"
       - "op_name": "按键-普通攻击"
-        "post_delay": 0.1
-        "repeat": 8
+        "post_delay": 0.4
+        "repeat": 3
       - "op_name": "等待秒数"
-        "seconds": 1
+        "seconds": 0.6
       "states": "[自定义-黄光切人, 0, 1]"
     - "debug_name": "闪避反击-礼尚往来"
       "operations":
       - "op_name": "按键-闪避"
         "post_delay": 0.2
       - "op_name": "按键-普通攻击"
-        "post_delay": 0.25
-        "repeat": 3
+        "post_delay": 0.4
+        "repeat": 2
       "states": "[自定义-红光闪避, 0, 1]"
     - "debug_name": "连携攻击-葬风巨锤"
       "operations":
@@ -9112,8 +9112,8 @@
         "seconds": 5
         "state": "自定义-动作不打断"
       - "op_name": "按键-终结技"
-        "post_delay": 0.1
-        "repeat": 20
+        "post_delay": 0.4
+        "repeat": 5
       - "op_name": "等待秒数"
         "seconds": 1
       "states": "[自定义-终结技被强制释放, 0, 1] & [洛克茜-终结技可用] & ![按键可用-连携技, 0, 1]"
@@ -9126,8 +9126,8 @@
         "seconds": 5
         "state": "自定义-动作不打断"
       - "op_name": "按键-终结技"
-        "post_delay": 0.1
-        "repeat": 20
+        "post_delay": 0.4
+        "repeat": 5
       - "op_name": "等待秒数"
         "seconds": 1
       "states": "[自定义-失衡时间, 0, 8] & [洛克茜-终结技可用]"
@@ -9182,8 +9182,8 @@
       - "op_name": "设置状态"
         "state": "自定义-合轴时间"
       - "op_name": "按键-普通攻击"
-        "post_delay": 0.25
-        "repeat": 8
+        "post_delay": 0.4
+        "repeat": 5
       "states": "[洛克茜-能量]{0, 89}"
   - "interrupt_states": "[前台-能量, 0, 0.1] & ![前台-菲欧妮]"
     "states": "[前台-菲欧妮]"
@@ -9463,8 +9463,8 @@
         "seconds": 3
         "state": "自定义-动作不打断"
       - "op_name": "按键-终结技"
-        "post_delay": 0.1
-        "repeat": 12
+        "post_delay": 0.4
+        "repeat": 3
       - "op_name": "等待秒数"
         "seconds": 1
       "states": "[前台-终结技可用]"
@@ -9512,8 +9512,8 @@
         "seconds": 2.2
         "state": "自定义-动作不打断"
       - "op_name": "按键-普通攻击"
-        "post_delay": 0.1
-        "repeat": 22
+        "post_delay": 0.4
+        "repeat": 6
       "states": "[自定义-黄光切人, 0, 1]"
     - "operations":
       - "op_name": "设置状态"
@@ -9524,8 +9524,8 @@
         "post_delay": 0.2
       - "op_name": "按键-移动-左-松开"
       - "op_name": "按键-普通攻击"
-        "post_delay": 0.1
-        "repeat": 22
+        "post_delay": 0.4
+        "repeat": 5
       - "op_name": "等待秒数"
         "seconds": 0.5
       "states": "[自定义-红光闪避, 0, 1]"
@@ -9575,8 +9575,8 @@
         "seconds": 6
         "state": "自定义-动作不打断"
       - "op_name": "按键-终结技"
-        "post_delay": 0.1
-        "repeat": 6
+        "post_delay": 0.4
+        "repeat": 2
       - "op_name": "设置状态"
         "state": "自定义-挽昼-二段已按"
       "states": "[自定义-挽昼-刚收尾, 0.5, 8] & [按键可用-终结技]"
@@ -9586,8 +9586,8 @@
         "seconds": 6
         "state": "自定义-动作不打断"
       - "op_name": "按键-终结技"
-        "post_delay": 0.1
-        "repeat": 6
+        "post_delay": 0.4
+        "repeat": 2
       - "op_name": "设置状态"
         "state": "自定义-挽昼-二段已按"
       "states": "[自定义-挽昼-一段已生效, 0, 8] & [按键可用-终结技]"
@@ -9597,8 +9597,8 @@
         "seconds": 6
         "state": "自定义-动作不打断"
       - "op_name": "按键-终结技"
-        "post_delay": 0.1
-        "repeat": 6
+        "post_delay": 0.4
+        "repeat": 2
       - "op_name": "设置状态"
         "state": "自定义-挽昼-二段已按"
       "states": "[自定义-挽昼-等二段大, 2.5, 12] & [按键可用-终结技]"
@@ -9610,8 +9610,8 @@
     - "debug_name": "一段大还亮着-补按"
       "operations":
       - "op_name": "按键-终结技"
-        "post_delay": 0.1
-        "repeat": 5
+        "post_delay": 0.4
+        "repeat": 2
       "states": "[自定义-挽昼-等二段大, 0, 2.5] & ![自定义-挽昼-一段已生效, 0, 8]"
     - "debug_name": "等二段大-留场普攻"
       "operations":
@@ -9619,8 +9619,8 @@
         "seconds": 1
         "state": "自定义-动作不打断"
       - "op_name": "按键-普通攻击"
-        "post_delay": 0.1
-        "repeat": 5
+        "post_delay": 0.4
+        "repeat": 1
       "states": "[自定义-挽昼-一段已生效, 0, 8]"
     - "debug_name": "大招就绪-开始计时"
       "operations":
@@ -9638,13 +9638,13 @@
         "seconds": 8
         "state": "自定义-动作不打断"
       - "op_name": "按键-特殊攻击"
-        "post_delay": 0.1
-        "repeat": 5
+        "post_delay": 0.4
+        "repeat": 2
       - "op_name": "按键-普通攻击"
-        "post_delay": 0.1
-        "repeat": 20
+        "post_delay": 0.4
+        "repeat": 4
       - "op_name": "等待秒数"
-        "seconds": 1.5
+        "seconds": 2.6
       - "op_name": "设置状态"
         "seconds_add": -1
         "state": "自定义-失衡时间"
@@ -9654,8 +9654,8 @@
         "seconds": 8
         "state": "自定义-动作不打断"
       - "op_name": "按键-终结技"
-        "post_delay": 0.1
-        "repeat": 12
+        "post_delay": 0.4
+        "repeat": 3
       "states": "[挽昼-残痕]{2, 2} & [按键可用-终结技] & [自定义-失衡时间, 0, 14] & ![自定义-挽昼-第三次连携,\
         \ 0, 12] & [自定义-挽昼-留星, 0, 45]"
     - "debug_name": "失衡内长按后有大招-强特接大招"
@@ -9664,11 +9664,11 @@
         "seconds": 8
         "state": "自定义-动作不打断"
       - "op_name": "按键-特殊攻击"
-        "post_delay": 0.1
-        "repeat": 5
+        "post_delay": 0.4
+        "repeat": 2
       - "op_name": "按键-普通攻击"
-        "post_delay": 0.1
-        "repeat": 25
+        "post_delay": 0.4
+        "repeat": 6
       - "op_name": "设置状态"
         "seconds_add": -1
         "state": "自定义-失衡时间"
@@ -9678,8 +9678,8 @@
         "seconds": 8
         "state": "自定义-动作不打断"
       - "op_name": "按键-终结技"
-        "post_delay": 0.1
-        "repeat": 12
+        "post_delay": 0.4
+        "repeat": 3
       "states": "[挽昼-残痕]{2, 2} & [按键可用-终结技] & [自定义-失衡时间, 0, 14] & ![自定义-挽昼-第三次连携,\
         \ 0, 12]"
     - "debug_name": "失衡内只剩红星有大招-大招接特殊大招"
@@ -9693,8 +9693,8 @@
         "seconds": 8
         "state": "自定义-动作不打断"
       - "op_name": "按键-终结技"
-        "post_delay": 0.1
-        "repeat": 12
+        "post_delay": 0.4
+        "repeat": 3
       "states": "(([挽昼-残痕]{1, 1} & ![自定义-挽昼-长按中, -3, 1]) | ([挽昼-残痕]{1, 2} & [自定义-挽昼-第三次连携,\
         \ 0, 12])) & [按键可用-终结技] & [自定义-失衡时间, 0, 14]"
     - "debug_name": "失衡内长按完-等星星读数"
@@ -9730,8 +9730,8 @@
         "seconds": 8
         "state": "自定义-动作不打断"
       - "op_name": "按键-终结技"
-        "post_delay": 0.1
-        "repeat": 12
+        "post_delay": 0.4
+        "repeat": 3
       "states": "[按键可用-终结技] & [自定义-挽昼-大招留着, 100, 999]"
     - "debug_name": "失衡开始-结束留星"
       "operations":
@@ -9747,27 +9747,27 @@
     - "debug_name": "快失衡了-留星只普攻"
       "operations":
       - "op_name": "按键-普通攻击"
-        "post_delay": 0.1
-        "repeat": 22
+        "post_delay": 0.4
+        "repeat": 6
       "states": "[挽昼-残痕]{1, 2} & [自定义-挽昼-留星, 0, 30] & ![自定义-失衡时间, -10, 15]"
     - "debug_name": "快失衡时投完枪-等星星读数"
       "operations":
       - "op_name": "按键-普通攻击"
-        "post_delay": 0.1
-        "repeat": 5
+        "post_delay": 0.4
+        "repeat": 1
       "states": "[自定义-挽昼-长按中, -1.5, 1] & ![挽昼-残痕]{1, 2} & (([按键可用-终结技] & [强敌-失衡值,\
         \ 0, 2]{60, 100}) | [强敌-失衡值, 0, 2]{80, 100}) & ![自定义-失衡时间, -10, 15]"
     - "debug_name": "有残痕先放强化特殊技"
       "operations":
       - "op_name": "设置状态"
-        "seconds": 2.3
+        "seconds": 2.4
         "state": "自定义-动作不打断"
       - "op_name": "按键-特殊攻击"
-        "post_delay": 0.1
-        "repeat": 15
+        "post_delay": 0.4
+        "repeat": 4
       - "op_name": "按键-普通攻击"
-        "post_delay": 0.1
-        "repeat": 8
+        "post_delay": 0.4
+        "repeat": 2
       "states": "[挽昼-残痕]{1, 2}"
     - "debug_name": "怨火满长按普攻"
       "interrupt_states": "[挽昼-怨火]{0, 69}"
@@ -9805,20 +9805,20 @@
     - "debug_name": "有强化特殊技就放"
       "operations":
       - "op_name": "设置状态"
-        "seconds": 3
+        "seconds": 3.2
         "state": "自定义-动作不打断"
       - "op_name": "按键-特殊攻击"
-        "post_delay": 0.1
-        "repeat": 5
+        "post_delay": 0.4
+        "repeat": 2
       - "op_name": "按键-普通攻击"
-        "post_delay": 0.1
-        "repeat": 25
+        "post_delay": 0.4
+        "repeat": 6
       "states": "[按键可用-特殊攻击]"
     - "debug_name": "无脑普攻"
       "operations":
       - "op_name": "按键-普通攻击"
-        "post_delay": 0.1
-        "repeat": 22
+        "post_delay": 0.4
+        "repeat": 6
       "states": ""
   - "interrupt_states": "[前台-能量, 0, 0.1] & ![前台-卡芙卡]"
     "states": "[前台-卡芙卡]"
@@ -19972,18 +19972,18 @@
         "state": "自定义-动作不打断"
       - "op_name": "按键-普通攻击-松开"
       - "op_name": "按键-普通攻击"
-        "post_delay": 0.1
-        "repeat": 8
+        "post_delay": 0.4
+        "repeat": 3
       - "op_name": "等待秒数"
-        "seconds": 1
+        "seconds": 0.6
       "states": "[自定义-黄光切人, 0, 1]"
     - "debug_name": "闪避反击-礼尚往来"
       "operations":
       - "op_name": "按键-闪避"
         "post_delay": 0.2
       - "op_name": "按键-普通攻击"
-        "post_delay": 0.25
-        "repeat": 3
+        "post_delay": 0.4
+        "repeat": 2
       "states": "[自定义-红光闪避, 0, 1]"
     - "debug_name": "连携攻击-葬风巨锤"
       "operations":
@@ -20011,8 +20011,8 @@
         "seconds": 5
         "state": "自定义-动作不打断"
       - "op_name": "按键-终结技"
-        "post_delay": 0.1
-        "repeat": 20
+        "post_delay": 0.4
+        "repeat": 5
       - "op_name": "等待秒数"
         "seconds": 1
       "states": "[自定义-终结技被强制释放, 0, 1] & [洛克茜-终结技可用] & ![按键可用-连携技, 0, 1]"
@@ -20025,8 +20025,8 @@
         "seconds": 5
         "state": "自定义-动作不打断"
       - "op_name": "按键-终结技"
-        "post_delay": 0.1
-        "repeat": 20
+        "post_delay": 0.4
+        "repeat": 5
       - "op_name": "等待秒数"
         "seconds": 1
       "states": "[自定义-失衡时间, 0, 8] & [洛克茜-终结技可用]"
@@ -20081,8 +20081,8 @@
       - "op_name": "设置状态"
         "state": "自定义-合轴时间"
       - "op_name": "按键-普通攻击"
-        "post_delay": 0.25
-        "repeat": 8
+        "post_delay": 0.4
+        "repeat": 5
       "states": "[洛克茜-能量]{0, 89}"
   - "interrupt_states": "[前台-能量, 0, 0.1] & ![前台-菲欧妮]"
     "states": "[前台-菲欧妮]"
@@ -20362,8 +20362,8 @@
         "seconds": 3
         "state": "自定义-动作不打断"
       - "op_name": "按键-终结技"
-        "post_delay": 0.1
-        "repeat": 12
+        "post_delay": 0.4
+        "repeat": 3
       - "op_name": "等待秒数"
         "seconds": 1
       "states": "[前台-终结技可用]"
@@ -20411,8 +20411,8 @@
         "seconds": 2.2
         "state": "自定义-动作不打断"
       - "op_name": "按键-普通攻击"
-        "post_delay": 0.1
-        "repeat": 22
+        "post_delay": 0.4
+        "repeat": 6
       "states": "[自定义-黄光切人, 0, 1]"
     - "operations":
       - "op_name": "设置状态"
@@ -20423,8 +20423,8 @@
         "post_delay": 0.2
       - "op_name": "按键-移动-左-松开"
       - "op_name": "按键-普通攻击"
-        "post_delay": 0.1
-        "repeat": 22
+        "post_delay": 0.4
+        "repeat": 5
       - "op_name": "等待秒数"
         "seconds": 0.5
       "states": "[自定义-红光闪避, 0, 1]"
@@ -20474,8 +20474,8 @@
         "seconds": 6
         "state": "自定义-动作不打断"
       - "op_name": "按键-终结技"
-        "post_delay": 0.1
-        "repeat": 6
+        "post_delay": 0.4
+        "repeat": 2
       - "op_name": "设置状态"
         "state": "自定义-挽昼-二段已按"
       "states": "[自定义-挽昼-刚收尾, 0.5, 8] & [按键可用-终结技]"
@@ -20485,8 +20485,8 @@
         "seconds": 6
         "state": "自定义-动作不打断"
       - "op_name": "按键-终结技"
-        "post_delay": 0.1
-        "repeat": 6
+        "post_delay": 0.4
+        "repeat": 2
       - "op_name": "设置状态"
         "state": "自定义-挽昼-二段已按"
       "states": "[自定义-挽昼-一段已生效, 0, 8] & [按键可用-终结技]"
@@ -20496,8 +20496,8 @@
         "seconds": 6
         "state": "自定义-动作不打断"
       - "op_name": "按键-终结技"
-        "post_delay": 0.1
-        "repeat": 6
+        "post_delay": 0.4
+        "repeat": 2
       - "op_name": "设置状态"
         "state": "自定义-挽昼-二段已按"
       "states": "[自定义-挽昼-等二段大, 2.5, 12] & [按键可用-终结技]"
@@ -20509,8 +20509,8 @@
     - "debug_name": "一段大还亮着-补按"
       "operations":
       - "op_name": "按键-终结技"
-        "post_delay": 0.1
-        "repeat": 5
+        "post_delay": 0.4
+        "repeat": 2
       "states": "[自定义-挽昼-等二段大, 0, 2.5] & ![自定义-挽昼-一段已生效, 0, 8]"
     - "debug_name": "等二段大-留场普攻"
       "operations":
@@ -20518,8 +20518,8 @@
         "seconds": 1
         "state": "自定义-动作不打断"
       - "op_name": "按键-普通攻击"
-        "post_delay": 0.1
-        "repeat": 5
+        "post_delay": 0.4
+        "repeat": 1
       "states": "[自定义-挽昼-一段已生效, 0, 8]"
     - "debug_name": "大招就绪-开始计时"
       "operations":
@@ -20537,13 +20537,13 @@
         "seconds": 8
         "state": "自定义-动作不打断"
       - "op_name": "按键-特殊攻击"
-        "post_delay": 0.1
-        "repeat": 5
+        "post_delay": 0.4
+        "repeat": 2
       - "op_name": "按键-普通攻击"
-        "post_delay": 0.1
-        "repeat": 20
+        "post_delay": 0.4
+        "repeat": 4
       - "op_name": "等待秒数"
-        "seconds": 1.5
+        "seconds": 2.6
       - "op_name": "设置状态"
         "seconds_add": -1
         "state": "自定义-失衡时间"
@@ -20553,8 +20553,8 @@
         "seconds": 8
         "state": "自定义-动作不打断"
       - "op_name": "按键-终结技"
-        "post_delay": 0.1
-        "repeat": 12
+        "post_delay": 0.4
+        "repeat": 3
       "states": "[挽昼-残痕]{2, 2} & [按键可用-终结技] & [自定义-失衡时间, 0, 14] & ![自定义-挽昼-第三次连携,\
         \ 0, 12] & [自定义-挽昼-留星, 0, 45]"
     - "debug_name": "失衡内长按后有大招-强特接大招"
@@ -20563,11 +20563,11 @@
         "seconds": 8
         "state": "自定义-动作不打断"
       - "op_name": "按键-特殊攻击"
-        "post_delay": 0.1
-        "repeat": 5
+        "post_delay": 0.4
+        "repeat": 2
       - "op_name": "按键-普通攻击"
-        "post_delay": 0.1
-        "repeat": 25
+        "post_delay": 0.4
+        "repeat": 6
       - "op_name": "设置状态"
         "seconds_add": -1
         "state": "自定义-失衡时间"
@@ -20577,8 +20577,8 @@
         "seconds": 8
         "state": "自定义-动作不打断"
       - "op_name": "按键-终结技"
-        "post_delay": 0.1
-        "repeat": 12
+        "post_delay": 0.4
+        "repeat": 3
       "states": "[挽昼-残痕]{2, 2} & [按键可用-终结技] & [自定义-失衡时间, 0, 14] & ![自定义-挽昼-第三次连携,\
         \ 0, 12]"
     - "debug_name": "失衡内只剩红星有大招-大招接特殊大招"
@@ -20592,8 +20592,8 @@
         "seconds": 8
         "state": "自定义-动作不打断"
       - "op_name": "按键-终结技"
-        "post_delay": 0.1
-        "repeat": 12
+        "post_delay": 0.4
+        "repeat": 3
       "states": "(([挽昼-残痕]{1, 1} & ![自定义-挽昼-长按中, -3, 1]) | ([挽昼-残痕]{1, 2} & [自定义-挽昼-第三次连携,\
         \ 0, 12])) & [按键可用-终结技] & [自定义-失衡时间, 0, 14]"
     - "debug_name": "失衡内长按完-等星星读数"
@@ -20629,8 +20629,8 @@
         "seconds": 8
         "state": "自定义-动作不打断"
       - "op_name": "按键-终结技"
-        "post_delay": 0.1
-        "repeat": 12
+        "post_delay": 0.4
+        "repeat": 3
       "states": "[按键可用-终结技] & [自定义-挽昼-大招留着, 100, 999]"
     - "debug_name": "失衡开始-结束留星"
       "operations":
@@ -20646,27 +20646,27 @@
     - "debug_name": "快失衡了-留星只普攻"
       "operations":
       - "op_name": "按键-普通攻击"
-        "post_delay": 0.1
-        "repeat": 22
+        "post_delay": 0.4
+        "repeat": 6
       "states": "[挽昼-残痕]{1, 2} & [自定义-挽昼-留星, 0, 30] & ![自定义-失衡时间, -10, 15]"
     - "debug_name": "快失衡时投完枪-等星星读数"
       "operations":
       - "op_name": "按键-普通攻击"
-        "post_delay": 0.1
-        "repeat": 5
+        "post_delay": 0.4
+        "repeat": 1
       "states": "[自定义-挽昼-长按中, -1.5, 1] & ![挽昼-残痕]{1, 2} & (([按键可用-终结技] & [强敌-失衡值,\
         \ 0, 2]{60, 100}) | [强敌-失衡值, 0, 2]{80, 100}) & ![自定义-失衡时间, -10, 15]"
     - "debug_name": "有残痕先放强化特殊技"
       "operations":
       - "op_name": "设置状态"
-        "seconds": 2.3
+        "seconds": 2.4
         "state": "自定义-动作不打断"
       - "op_name": "按键-特殊攻击"
-        "post_delay": 0.1
-        "repeat": 15
+        "post_delay": 0.4
+        "repeat": 4
       - "op_name": "按键-普通攻击"
-        "post_delay": 0.1
-        "repeat": 8
+        "post_delay": 0.4
+        "repeat": 2
       "states": "[挽昼-残痕]{1, 2}"
     - "debug_name": "怨火满长按普攻"
       "interrupt_states": "[挽昼-怨火]{0, 69}"
@@ -20704,20 +20704,20 @@
     - "debug_name": "有强化特殊技就放"
       "operations":
       - "op_name": "设置状态"
-        "seconds": 3
+        "seconds": 3.2
         "state": "自定义-动作不打断"
       - "op_name": "按键-特殊攻击"
-        "post_delay": 0.1
-        "repeat": 5
+        "post_delay": 0.4
+        "repeat": 2
       - "op_name": "按键-普通攻击"
-        "post_delay": 0.1
-        "repeat": 25
+        "post_delay": 0.4
+        "repeat": 6
       "states": "[按键可用-特殊攻击]"
     - "debug_name": "无脑普攻"
       "operations":
       - "op_name": "按键-普通攻击"
-        "post_delay": 0.1
-        "repeat": 22
+        "post_delay": 0.4
+        "repeat": 6
       "states": ""
   - "interrupt_states": "[前台-能量, 0, 0.1] & ![前台-卡芙卡]"
     "states": "[前台-卡芙卡]"
