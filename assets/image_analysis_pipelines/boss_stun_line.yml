@@ -1,3 +1,9 @@
+# 首领失衡条读数：沿失衡条中线取一行像素，筛出橙到黄的填充色，量出填充段的宽度（占整行的比例即读数）。
+# HSV 范围（色相 0~43、饱和度 ≥205、亮度 ≥169）要盖住整段渐变：填充段从橙渐变到黄，范围窄了一段条会被截成几截，读数偏低。
+# 闭运算把渐变里零星断开的像素连回一段。
+# 周长上限 1006（宽 504）排除铺满整行的条：敌人失衡期间整条是满的橙红色，不算「快失衡」；代价是读数涨到 99 以上时也读不到。
+# 周长下限 32（宽 17）滤掉零星噪点。
+# 标定：首领战连续截图里抽 100 帧，对照画面上显示的失衡数字，平均相差不到 1；尚未在原生 1080p 截图上复核。
 - step: 按模板裁剪
   params:
     template_name: target_state/boss_stun_line
@@ -6,15 +12,25 @@
 - step: HSV 范围过滤
   params:
     hsv_color:
-    - 26
+    - 19
     - 255
     - 255
     hsv_diff:
-    - 5
-    - 5
-    - 5
+    - 24
+    - 50
+    - 86
+- step: 形态学
+  params:
+    op: 闭运算
+    kernel_size: 5
 - step: 查找轮廓
   params:
-    mode: CCOMP
+    mode: EXTERNAL
     method: SIMPLE
     draw_contours: 0
+- step: 按周长过滤
+  params:
+    closed: true
+    min_length: 32
+    max_length: 1006
+    draw_contours: false

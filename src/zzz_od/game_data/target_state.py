@@ -128,11 +128,13 @@ DETECTION_TASKS: List[DetectionTask] = [
         ],
     ),
     # 任务3: 使用长度映射法检测强敌失衡值
+    # 读数是首领失衡条已涨到的百分比，供自动战斗配置判断离失衡还有多远（例如快失衡时把爆发资源留着）。
+    # 0.5 秒读一次：失衡条涨得慢，这个频率够用；读不到条时清除状态，配置里带读数的条件自然不成立。
     DetectionTask(
         task_id="boss_stun_by_length",
-        pipeline_name="boss_stun_line",  # 使用您指定的流水线
-        interval=0,
-        enabled = False,  # 禁用
+        pipeline_name="boss_stun_line",
+        interval=0.5,
+        enabled=True,
         is_async=True,
         state_definitions=[
             TargetStateDef(
