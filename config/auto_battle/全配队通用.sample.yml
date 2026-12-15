@@ -99,6 +99,8 @@ scenes:
         sub_handlers:
           - state_template: "连携模板-通用"
 
+  # 选人画面的计时条比两侧头像先被认出：这里先把主循环正在连按的动作停下，等头像认出后由上面的「按键可用-连携技」（优先级更高）接手选人。
+  # 0.8 秒盖得住头像认出的最长间隔（实测 0.04~0.25 秒）；一直认不出头像时到点放行，行为与没有这条时相同。
   - triggers: ["连携技-准备"]
     priority: 97
     interval: 1
@@ -107,7 +109,7 @@ scenes:
         debug_name: "连携技马上要来了"
         operations:
           - op_name: "等待秒数"
-            seconds: 0.1
+            seconds: 0.8
 
   - triggers: ["按键可用-快速支援"]
     priority: 97

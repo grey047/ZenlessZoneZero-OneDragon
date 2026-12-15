@@ -1607,7 +1607,7 @@
   - "debug_name": "连携技马上要来了"
     "operations":
     - "op_name": "等待秒数"
-      "seconds": 0.1
+      "seconds": 0.8
     "states": "[连携技-准备]"
   "interval": 1
   "priority": 97
