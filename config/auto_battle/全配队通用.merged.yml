@@ -1081,33 +1081,36 @@
         - "op_name": "设置状态"
           "state": "自定义-失衡时间"
         "states": "[连携技-2-挽昼]"
-      - "debug_name": "跳过连携"
-        "operations":
-        - "op_name": "设置状态"
-          "state": "自定义-连携跳过"
-        - "op_name": "设置状态"
-          "state": "自定义-失衡时间"
-        - "op_name": "等待秒数"
-          "seconds": 0.5
-        - "op_name": "设置状态"
-          "state": "自定义-失衡时间"
-        - "op_name": "按键-连携技-取消-按下"
-        - "op_name": "等待秒数"
-          "seconds": 0.1
-        - "op_name": "按键-连携技-取消-松开"
-        - "op_name": "等待秒数"
-          "seconds": 0.1
-        - "op_name": "按键-连携技-取消-按下"
-        - "op_name": "等待秒数"
-          "seconds": 0.1
-        - "op_name": "按键-连携技-取消-按下"
-        - "op_name": "等待秒数"
-          "seconds": 0.1
-        - "op_name": "设置状态"
-          "state": "自定义-连携取消"
-        - "op_name": "清除状态"
-          "state": "按键可用-连携技"
-        "states": ""
+      - "debug_name": "挽昼在前台-跳过连携"
+        "states": "[前台-挽昼]"
+        "sub_handlers":
+        - "debug_name": "跳过连携"
+          "operations":
+          - "op_name": "设置状态"
+            "state": "自定义-连携跳过"
+          - "op_name": "设置状态"
+            "state": "自定义-失衡时间"
+          - "op_name": "等待秒数"
+            "seconds": 0.5
+          - "op_name": "设置状态"
+            "state": "自定义-失衡时间"
+          - "op_name": "按键-连携技-取消-按下"
+          - "op_name": "等待秒数"
+            "seconds": 0.1
+          - "op_name": "按键-连携技-取消-松开"
+          - "op_name": "等待秒数"
+            "seconds": 0.1
+          - "op_name": "按键-连携技-取消-按下"
+          - "op_name": "等待秒数"
+            "seconds": 0.1
+          - "op_name": "按键-连携技-取消-按下"
+          - "op_name": "等待秒数"
+            "seconds": 0.1
+          - "op_name": "设置状态"
+            "state": "自定义-连携取消"
+          - "op_name": "清除状态"
+            "state": "按键可用-连携技"
+          "states": ""
       - "operations":
         - "op_name": "等待秒数"
           "seconds": 0.5
@@ -12239,11 +12242,18 @@
           - "op_name": "等待秒数"
             "seconds": 1
           "states": "[按键可用-终结技]"
-        - "debug_name": "长按中合轴"
+        - "debug_name": "有残痕先放强化特殊技"
           "operations":
           - "op_name": "设置状态"
-            "state": "自定义-合轴时间"
-          "states": "[自定义-挽昼-长按中, -5, 0]"
+            "seconds": 3
+            "state": "自定义-动作不打断"
+          - "op_name": "按键-特殊攻击"
+            "post_delay": 0.1
+            "repeat": 5
+          - "op_name": "按键-普通攻击"
+            "post_delay": 0.1
+            "repeat": 25
+          "states": "[挽昼-残痕]{1, 2}"
         - "debug_name": "怨火满长按普攻"
           "interrupt_states": "[挽昼-怨火]{0, 69}"
           "operations":
@@ -13606,7 +13616,7 @@
       - "op_name": "按键-终结技"
         "post_delay": 0.1
         "repeat": 3
-      "states": "[知更鸟-终结技可用] & ![自定义-知更鸟-大招冷却, 0, 180]"
+      "states": "[知更鸟-终结技可用] & ![自定义-知更鸟-大招冷却, -180, 0]"
     - "debug_name": "星耀满切知更鸟"
       "operations":
       - "op_name": "设置状态"
@@ -14625,6 +14635,12 @@
               - "op_name": "等待秒数"
                 "seconds": 0.2
               "states": "[自定义-失衡时间, 5, 10]"
+          - "debug_name": "洛克茜能量够-直接切入"
+            "operations":
+            - "agent_name": "洛克茜"
+              "op_name": "按键-切换角色"
+            "states": "[后台-洛克茜] & [洛克茜-能量]{90, 120} & ![自定义-失衡时间, -10, 12] & ![挽昼-残痕]{1,\
+              \ 2}"
         - "debug_name": "击破连携检查"
           "states": "[前台-击破] & ![自定义-合轴时间, 0, 30] & [自定义-失衡时间, 0, 10]"
           "sub_handlers":
@@ -14640,11 +14656,6 @@
               "repeat": 1
             "states": "[后台-1-强攻] | [后台-2-强攻] | [后台-1-异常] | [后台-2-异常] | [后台-1-命破] |\
               \ [后台-2-命破]"
-          - "debug_name": "洛克茜能量够-申请合轴"
-            "operations":
-            - "op_name": "设置状态"
-              "state": "自定义-合轴时间"
-            "states": "[后台-洛克茜] & [洛克茜-能量]{90, 120}"
       - "debug_name": "可打断动作检查"
         "states": ""
         "sub_handlers":
@@ -23986,11 +23997,18 @@
         - "op_name": "等待秒数"
           "seconds": 1
         "states": "[按键可用-终结技]"
-      - "debug_name": "长按中合轴"
+      - "debug_name": "有残痕先放强化特殊技"
         "operations":
         - "op_name": "设置状态"
-          "state": "自定义-合轴时间"
-        "states": "[自定义-挽昼-长按中, -5, 0]"
+          "seconds": 3
+          "state": "自定义-动作不打断"
+        - "op_name": "按键-特殊攻击"
+          "post_delay": 0.1
+          "repeat": 5
+        - "op_name": "按键-普通攻击"
+          "post_delay": 0.1
+          "repeat": 25
+        "states": "[挽昼-残痕]{1, 2}"
       - "debug_name": "怨火满长按普攻"
         "interrupt_states": "[挽昼-怨火]{0, 69}"
         "operations":
