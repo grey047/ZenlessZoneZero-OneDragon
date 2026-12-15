@@ -44,6 +44,18 @@ scenes:
           - state_template: "连携模板-支援"
           - state_template: "连携模板-跳过"
 
+  # 选人画面的计时条比两侧头像先被认出：先把正在连按的动作停下，等头像认出后由上面的「按键可用-连携技」（优先级更高）接手选人。
+  # 0.8 秒盖得住头像认出的间隔（连携识别间隔 0.3 秒，最晚第三次识别认出）；一直认不出头像时到点放行，行为与没有这条时相同。
+  - triggers: ["连携技-准备"]
+    priority: 97
+    interval: 1
+    handlers:
+      - states: "[连携技-准备]"
+        debug_name: "连携技马上要来了"
+        operations:
+          - op_name: "等待秒数"
+            seconds: 0.8
+
   - triggers: ["按键可用-快速支援"]
     priority: 97
     interval: 0.2

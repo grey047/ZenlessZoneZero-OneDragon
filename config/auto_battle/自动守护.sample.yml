@@ -48,6 +48,18 @@ scenes:
               # 一般情况下里面都是直接设置红光闪避状态，不要在里面写闪A动作，因为同一个触发器无法打断本触发器，可能导致闪A中无法闪A
               - state_template: "闪A模板-全角色"
 
+  # 选人画面一弹出（认到计时条）就把主线程里还没按完的动作停下，免得按键落进选人画面、替玩家选了左边的队友。
+  # 本配置不自动选人，停下后由玩家自己选；优先级比主线程高、比闪避低。
+  - triggers: ["连携技-准备"]
+    priority: 97
+    interval: 1
+    handlers:
+      - states: "[连携技-准备]"
+        debug_name: "连携技马上要来了"
+        operations:
+          - op_name: "等待秒数"
+            seconds: 0.8
+
   - triggers: []
     priority: 9
     interval: 1

@@ -235,6 +235,16 @@
   "triggers":
   - "按键可用-连携技"
 - "handlers":
+  - "debug_name": "连携技马上要来了"
+    "operations":
+    - "op_name": "等待秒数"
+      "seconds": 0.8
+    "states": "[连携技-准备]"
+  "interval": 1
+  "priority": 97
+  "triggers":
+  - "连携技-准备"
+- "handlers":
   - "operations":
     - "op_name": "按键-快速支援"
     - "op_name": "设置状态"
