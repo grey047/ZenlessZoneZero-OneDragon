@@ -9556,6 +9556,12 @@
         - "op_name": "等待秒数"
           "seconds": 2
         "states": "[自定义-连携换人, 0, 0.5]"
+      - "debug_name": "强制释放终结技-等切人完成"
+        "operations":
+        - "op_name": "等待秒数"
+          "seconds": 0.1
+        "states": "[自定义-终结技被强制释放, 0, 1] & [洛克茜-终结技可用] & ([按键-切换角色-下一个, 0, 0.4]|[按键-切换角色-上一个,\
+          \ 0, 0.4])"
       - "debug_name": "强制释放终结技"
         "operations":
         - "op_name": "设置状态"
@@ -9569,7 +9575,7 @@
           "repeat": 20
         - "op_name": "等待秒数"
           "seconds": 1
-        "states": "[自定义-终结技被强制释放, 0, 1]"
+        "states": "[自定义-终结技被强制释放, 0, 1] & [洛克茜-终结技可用] & ![按键可用-连携技, 0, 1]"
       - "debug_name": "失衡期-终结技(+1风能)"
         "operations":
         - "op_name": "设置状态"
@@ -9902,19 +9908,11 @@
     - "interrupt_states": "[前台-能量, 0, 0.1] & ![前台-知更鸟]"
       "states": "[前台-知更鸟]"
       "sub_handlers":
-      - "operations":
-        - "op_name": "设置状态"
-          "seconds_add": -1
-          "state": "自定义-失衡时间"
-        - "op_name": "设置状态"
-          "seconds": 3
-          "state": "自定义-动作不打断"
-        - "op_name": "按键-终结技"
-          "post_delay": 0.1
-          "repeat": 12
+      - "debug_name": "失衡归挽昼-等切走"
+        "operations":
         - "op_name": "等待秒数"
-          "seconds": 1
-        "states": "[自定义-终结技被强制释放, 0, 1]"
+          "seconds": 0.1
+        "states": "[自定义-失衡时间, 0, 10] & [后台-挽昼]"
       - "debug_name": "有终结技就放"
         "operations":
         - "op_name": "设置状态"
@@ -9929,6 +9927,23 @@
         - "op_name": "等待秒数"
           "seconds": 1
         "states": "[前台-终结技可用]"
+      - "debug_name": "切人后等待"
+        "operations":
+        - "op_name": "等待秒数"
+          "seconds": 0.1
+        "states": "([按键-切换角色-下一个, 0, 0.5]|[按键-切换角色-上一个, 0, 0.5])"
+      - "debug_name": "放完就走-等放完"
+        "operations":
+        - "op_name": "等待秒数"
+          "seconds": 0.05
+        "states": "[后台-挽昼] & [自定义-动作不打断, -10, 0.1]"
+      - "debug_name": "放完就走-切挽昼"
+        "operations":
+        - "agent_name": "挽昼"
+          "op_name": "按键-切换角色"
+        - "op_name": "等待秒数"
+          "seconds": 0.3
+        "states": "[后台-挽昼]"
       - "debug_name": "戳E进幕后"
         "operations":
         - "op_name": "设置状态"
@@ -9970,16 +9985,16 @@
           "seconds_add": -1
           "state": "自定义-失衡时间"
         - "op_name": "设置状态"
-          "seconds": 2
+          "seconds": 2.9
           "state": "自定义-动作不打断"
         - "op_name": "等待秒数"
-          "seconds": 2
+          "seconds": 2.9
         "states": "[自定义-连携换人, 0, 0.5]"
       - "debug_name": "切人后等待"
         "operations":
         - "op_name": "等待秒数"
           "seconds": 0.3
-        "states": "([按键-切换角色-下一个, 0, 0.3]|[按键-切换角色-上一个, 0, 0.3])"
+        "states": "([按键-切换角色-下一个, 0, 0.3]|[按键-切换角色-上一个, 0, 0.3]|[自定义-快速支援换人, 0, 0.4])"
       - "debug_name": "二段大已放-收尾"
         "operations":
         - "op_name": "清除状态"
@@ -10047,10 +10062,10 @@
           "state": "自定义-动作不打断"
         - "op_name": "按键-特殊攻击"
           "post_delay": 0.1
-          "repeat": 2
+          "repeat": 5
         - "op_name": "按键-普通攻击"
           "post_delay": 0.1
-          "repeat": 10
+          "repeat": 25
         - "op_name": "设置状态"
           "seconds_add": -1
           "state": "自定义-失衡时间"
@@ -10062,7 +10077,8 @@
         - "op_name": "按键-终结技"
           "post_delay": 0.1
           "repeat": 12
-        "states": "[挽昼-残痕]{2, 2} & [按键可用-终结技] & [自定义-失衡时间, 0, 14]"
+        "states": "[挽昼-残痕]{2, 2} & [按键可用-终结技] & [自定义-失衡时间, 0, 14] & ![自定义-挽昼-第三次连携,\
+          \ 0, 12]"
       - "debug_name": "失衡内只剩红星有大招-大招接特殊大招"
         "operations":
         - "op_name": "设置状态"
@@ -10076,7 +10092,14 @@
         - "op_name": "按键-终结技"
           "post_delay": 0.1
           "repeat": 12
-        "states": "[挽昼-残痕]{1, 1} & [按键可用-终结技] & [自定义-失衡时间, 0, 14]"
+        "states": "(([挽昼-残痕]{1, 1} & ![自定义-挽昼-长按中, -3, 1]) | ([挽昼-残痕]{1, 2} & [自定义-挽昼-第三次连携,\
+          \ 0, 12])) & [按键可用-终结技] & [自定义-失衡时间, 0, 14]"
+      - "debug_name": "失衡内长按完-等星星读数"
+        "operations":
+        - "op_name": "等待秒数"
+          "seconds": 0.05
+        "states": "[自定义-挽昼-长按中, -1.5, 1] & [按键可用-终结技] & [自定义-失衡时间, 0, 14] & ![挽昼-残痕]{2,\
+          \ 2}"
       - "debug_name": "失衡了-长按开爆发"
         "interrupt_states": "[挽昼-怨火]{0, 69}"
         "operations":
@@ -10110,14 +10133,14 @@
       - "debug_name": "有残痕先放强化特殊技"
         "operations":
         - "op_name": "设置状态"
-          "seconds": 3
+          "seconds": 2.3
           "state": "自定义-动作不打断"
         - "op_name": "按键-特殊攻击"
           "post_delay": 0.1
-          "repeat": 5
+          "repeat": 15
         - "op_name": "按键-普通攻击"
           "post_delay": 0.1
-          "repeat": 25
+          "repeat": 8
         "states": "[挽昼-残痕]{1, 2}"
       - "debug_name": "怨火满长按普攻"
         "interrupt_states": "[挽昼-怨火]{0, 69}"

@@ -731,6 +731,11 @@ class AutoBattleContext:
                     front_agent_name = agent_name
                     break
 
+            # 挽昼在前台时也会出现在自己的连携选项里，这不是前台识别错，不能修正：
+            # 选人画面里按切人键会直接让游戏替我们选人，把别的角色点出来。
+            if front_agent_name == AgentEnum.SUNBRINGER.value.agent_name:
+                return
+
             # 检查前台角色是否在连携技列表中
             if front_agent_name and front_agent_name in chain_agent_names:
                 # 前台角色在连携技列表中，找到第一个不在连携技列表中的后台角色
