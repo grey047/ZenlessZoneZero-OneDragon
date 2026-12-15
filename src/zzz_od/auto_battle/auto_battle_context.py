@@ -732,7 +732,7 @@ class AutoBattleContext:
                     break
 
             # 挽昼在前台时也会出现在自己的连携选项里，这不是前台识别错，不能修正：
-            # 选人画面里按切人键会直接让游戏替我们选人，把别的角色点出来。
+            # 修正会把前台记成别的角色，选人期间就按错误的角色走配置、触发终结技自动释放。
             if front_agent_name == AgentEnum.SUNBRINGER.value.agent_name:
                 return
 
