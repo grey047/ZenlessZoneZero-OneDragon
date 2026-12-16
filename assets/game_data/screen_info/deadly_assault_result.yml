@@ -1,0 +1,77 @@
+screen_id: deadly_assault_result
+screen_name: 危局强袭战-挑战结果
+pc_alt: false
+area_list:
+- area_name: 标识-挑战结果
+  area_type: text
+  pc_rect:
+  - 700
+  - 150
+  - 1215
+  - 290
+  text: 挑战结果
+  lcs_percent: 0.7
+- area_name: 标识-总计用时
+  area_type: text
+  id_mark: true
+  pc_rect:
+  - 85
+  - 472
+  - 212
+  - 520
+  text: 总计用时
+  lcs_percent: 0.7
+- area_name: 标识-操作得分
+  area_type: text
+  id_mark: true
+  pc_rect:
+  - 463
+  - 717
+  - 589
+  - 768
+  text: 操作得分
+  lcs_percent: 0.7
+- area_name: 文本-总得分
+  area_type: text
+  pc_rect:
+  - 95
+  - 776
+  - 245
+  - 824
+  lcs_percent: 0.5
+- area_name: 文本-伤害得分
+  area_type: text
+  pc_rect:
+  - 275
+  - 776
+  - 425
+  - 824
+  lcs_percent: 0.5
+- area_name: 文本-操作得分
+  area_type: text
+  pc_rect:
+  - 455
+  - 776
+  - 605
+  - 824
+  lcs_percent: 0.5
+- area_name: 按钮-再来一次
+  area_type: text
+  pc_rect:
+  - 1296
+  - 1001
+  - 1449
+  - 1055
+  text: 再来一次
+  lcs_percent: 0.7
+- area_name: 按钮-退出
+  area_type: text
+  pc_rect:
+  - 1649
+  - 999
+  - 1752
+  - 1054
+  text: 退出
+  lcs_percent: 0.7
+  goto_list:
+  - 危局强袭战-绝境

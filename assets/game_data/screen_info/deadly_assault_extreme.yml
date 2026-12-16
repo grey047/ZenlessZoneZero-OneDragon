@@ -1,0 +1,59 @@
+screen_id: deadly_assault_extreme
+screen_name: 危局强袭战-绝境
+pc_alt: false
+area_list:
+- area_name: 按钮-选定敌方
+  area_type: text
+  id_mark: true
+  pc_rect:
+  - 1633
+  - 998
+  - 1811
+  - 1052
+  text: 选定敌方
+  lcs_percent: 0.7
+  goto_list:
+  - 危局强袭战-敌方情报
+- area_name: 文本-最佳总分
+  area_type: text
+  pc_rect:
+  - 183
+  - 26
+  - 389
+  - 74
+  lcs_percent: 0.5
+- area_name: 文本-首领名
+  area_type: text
+  pc_rect:
+  - 702
+  - 768
+  - 948
+  - 831
+  lcs_percent: 0.5
+- area_name: 文本-首领得分
+  area_type: text
+  pc_rect:
+  - 1100
+  - 884
+  - 1220
+  - 941
+  lcs_percent: 0.5
+- area_name: 按钮-重置单个关卡
+  area_type: text
+  pc_rect:
+  - 1322
+  - 998
+  - 1521
+  - 1055
+  text: 重置单个关卡
+  lcs_percent: 0.7
+- area_name: 标识-战报
+  area_type: text
+  id_mark: true
+  pc_rect:
+  - 1774
+  - 756
+  - 1880
+  - 820
+  text: 战报
+  lcs_percent: 0.7
