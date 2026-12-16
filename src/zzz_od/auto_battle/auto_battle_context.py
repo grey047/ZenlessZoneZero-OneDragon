@@ -28,6 +28,7 @@ from zzz_od.auto_battle.auto_battle_state_record_service import (
 )
 from zzz_od.auto_battle.auto_battle_target_context import AutoBattleTargetContext
 from zzz_od.game_data.agent import Agent, AgentEnum
+from zzz_od.game_data.target_state import DETECTION_TASKS
 
 if TYPE_CHECKING:
     from one_dragon.base.geometry.rectangle import Rect
@@ -37,6 +38,7 @@ if TYPE_CHECKING:
 _battle_state_check_executor = ThreadPoolExecutor(thread_name_prefix='od_battle_state_check', max_workers=16)
 
 BTN_BAN_CHECK_INTERVAL: float = 0.02  # 按键禁用的识别间隔秒
+BOSS_AVATAR_TASK_ID: str = 'boss_avatar'  # 首领头像识别任务 与 target_state.DETECTION_TASKS 里的任务 id 一致
 
 
 class AutoBattleContext:
@@ -49,6 +51,13 @@ class AutoBattleContext:
         self.target_context: AutoBattleTargetContext = AutoBattleTargetContext(self.ctx)
         self.atomic_op_factory: AtomicOpFactory = AtomicOpFactory(self)
         self.state_record_service: AutoBattleStateRecordService = AutoBattleStateRecordService()
+
+        # 首领头像识别任务能认出的首领状态名 这些首领在「首领交互」模板里有专属的封招出招表
+        self._table_boss_state_names: list[str] = [
+            state_def.state_name
+            for task in DETECTION_TASKS if task.task_id == BOSS_AVATAR_TASK_ID
+            for state_def in task.state_definitions
+        ]
 
         self.auto_op: AutoBattleOperator | None = None
         self._op_cache: dict[str, AutoBattleOperator] = {}  # 缓存自动战斗配置
@@ -590,10 +599,16 @@ class AutoBattleContext:
 
         future_list: list[Future] = []
 
-        # 终结技被禁用说明进入了首领封招阶段 这段交互对时间极度敏感 脚本慢 0.1 秒以上就格挡不到
-        # 期间角色无法攻击 其他识别都没有意义 继续跑只会占住线程池和 GPU 把下一帧的普攻禁用检测推后
-        # 所以只保留普攻可用和两个禁用状态的识别与写回 战斗结束检测在 else 分支 不受这里影响
-        if in_battle and ban_result.get(BattleStateEnum.STATUS_ULTIMATE_BAN.value, False):
+        # 终结技被禁用说明进入了首领封招阶段 分两种情况
+        # 认出了首领：「首领交互」模板按出招表定时按键 这段交互对时间极度敏感 脚本慢 0.1 秒以上就格挡不到
+        #   其他识别继续跑只会占住线程池和 GPU 把下一帧的普攻禁用检测推后 所以只保留普攻可用和两个禁用状态的识别与写回
+        # 没认出首领：出招表里没有它 封招阶段只能靠闪光识别走通用的黄光招架和红光闪避 所以其余识别照常提交
+        # 战斗结束检测在 else 分支 不受这里影响
+        if (
+            in_battle
+            and ban_result.get(BattleStateEnum.STATUS_ULTIMATE_BAN.value, False)
+            and self._is_table_boss_identified()
+        ):
             return in_battle
 
         # 统一提交检测任务
@@ -648,6 +663,17 @@ class AutoBattleContext:
                 future.result()
 
         return in_battle
+
+    def _is_table_boss_identified(self) -> bool:
+        """
+        当前是否认出了「首领交互」模板里有出招表的首领
+        首领状态由首领头像识别任务写入 头像没匹配上时会被清掉 所以看这些状态当前有没有记录即可
+        """
+        for state_name in self._table_boss_state_names:
+            recorder = self.state_record_service.get_state_recorder(state_name)
+            if recorder is not None and recorder.last_record_time > 0:
+                return True
+        return False
 
     def check_chain_attack(self, screen: MatLike, screenshot_time: float) -> None:
         """

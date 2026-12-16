@@ -20,6 +20,7 @@ from one_dragon.base.conditional_operation.state_recorder import StateRecord
 from one_dragon.base.operation.context_notify_event import ContextNotifyEvent
 from one_dragon.utils import cal_utils, os_utils, thread_utils, yolo_config_utils
 from one_dragon.utils.log_utils import log
+from zzz_od.auto_battle import x_flash_detector
 from zzz_od.context.zzz_context import ZContext
 from zzz_od.yolo.flash_classifier import FlashClassifier
 
@@ -209,6 +210,7 @@ class YoloStateEventEnum(Enum):
     DODGE_YELLOW = '闪避识别-黄光'
     DODGE_RED = '闪避识别-红光'
     DODGE_AUDIO = '闪避识别-声音'
+    DODGE_X = '闪避识别-X闪光'  # 需要连按两次切人键[连携招架]的 X 型黄色闪光
 
 
 class AutoBattleDodgeContext:
@@ -415,6 +417,9 @@ class AutoBattleDodgeContext:
                 state_name = YoloStateEventEnum.DODGE_RED.value
             elif result.class_idx == 2:
                 state_name = YoloStateEventEnum.DODGE_YELLOW.value
+            elif x_flash_detector.detect_x_flash(screen):
+                # 闪光模型只有红、黄两类十字，X 型闪光会被判成「无闪光」，所以只在模型没认出闪光时补这一步
+                state_name = YoloStateEventEnum.DODGE_X.value
             elif audio_future is not None:
                 audio_result = audio_future.result()
                 # 普通闪避和 X 黄光需要触发闪避状态，紫光只分类、不触发操作。
