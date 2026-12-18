@@ -45,6 +45,9 @@ class BattleOpBase(ZOperation):
     # 类属性(子类可覆写)
     _auto_battle_sub_dir: str | None = 'auto_battle'
     _interact_as_wait_fallback: bool = False
+    # 等战斗画面时每隔多少秒查一次。画面出现到开始出招之间的空等都算在开局里，所以查得密。
+    # 它和「等待战斗画面加载」节点的 node_max_retry_times 相乘是最长等待时间（约 2 分钟），改一个要同步改另一个。
+    _wait_battle_screen_interval: float = 0.5
     _turn_threshold_px: int = 50
     _turn_step_px: int = 50
     _move_press_time_cap: float = 4.0
@@ -82,17 +85,17 @@ class BattleOpBase(ZOperation):
         return self.round_success()
 
     @node_from(from_name='加载自动战斗指令')
-    @operation_node(name='等待战斗画面加载', node_max_retry_times=60)
+    @operation_node(name='等待战斗画面加载', node_max_retry_times=240)
     def wait_battle_screen(self) -> OperationRoundResult:
         """等「战斗画面/按键-普通攻击」(可选「按键-交互」fallback)。"""
-        result = self.round_by_find_area(self.last_screenshot, '战斗画面', '按键-普通攻击', retry_wait_round=1)
+        result = self.round_by_find_area(self.last_screenshot, '战斗画面', '按键-普通攻击')
         if result.is_success:
             return self.round_success()
         if self._interact_as_wait_fallback:
             result = self.round_by_find_area(self.last_screenshot, '战斗画面', '按键-交互')
             if result.is_success:
                 return self.round_success()
-        return self.round_retry(result.status, wait=1)
+        return self.round_retry(result.status, wait=self._wait_battle_screen_interval)
 
     @node_from(from_name='等待战斗画面加载')
     @operation_node(name='战前移动')

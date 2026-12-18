@@ -3,6 +3,7 @@ from __future__ import annotations
 import threading
 import time
 from concurrent.futures import Future, ThreadPoolExecutor
+from pathlib import Path
 from typing import TYPE_CHECKING
 
 import cv2
@@ -15,6 +16,7 @@ from one_dragon.base.matcher.match_result import MatchResult
 from one_dragon.base.screen import screen_utils
 from one_dragon.base.screen.screen_area import ScreenArea
 from one_dragon.base.screen.screen_utils import FindAreaResultEnum
+from one_dragon.base.screen.template_info import get_template_sub_dir_path
 from one_dragon.utils import cal_utils, cv2_utils, gpu_executor, str_utils, thread_utils
 from one_dragon.utils.log_utils import log
 from zzz_od.auto_battle.atomic_op.atomic_op_factory import AtomicOpFactory
@@ -38,6 +40,8 @@ if TYPE_CHECKING:
 _battle_state_check_executor = ThreadPoolExecutor(thread_name_prefix='od_battle_state_check', max_workers=16)
 
 BTN_BAN_CHECK_INTERVAL: float = 0.02  # 按键禁用的识别间隔秒
+# 战斗识别会用到的模板分类目录（头像与按键 / 角色状态 / 敌人状态） 见 AutoBattleContext._preload_battle_templates
+PRELOAD_TEMPLATE_SUB_DIRS: tuple[str, ...] = ('battle', 'agent_state', 'target_state')
 BOSS_AVATAR_TASK_ID: str = 'boss_avatar'  # 首领头像识别任务 与 target_state.DETECTION_TASKS 里的任务 id 一致
 
 
@@ -102,6 +106,9 @@ class AutoBattleContext:
         self._last_btn_ban_time: float = 0
         self._last_btn_ban_result: dict[str, bool] = {}
 
+        # 战斗识别用的模板是否已经提前读进内存 每个进程只读一次
+        self._battle_template_preloaded: bool = False
+
     def init_auto_op(
         self,
         op_name: str,
@@ -147,6 +154,34 @@ class AutoBattleContext:
         self.agent_context.init_auto_op(auto_op=self.auto_op)
         self.dodge_context.init_auto_op(auto_op=self.auto_op)
         self.target_context.init_auto_op(auto_op=self.auto_op)
+
+        self._preload_battle_templates()
+
+    def _preload_battle_templates(self) -> None:
+        """把战斗识别用到的模板提前读进内存，每个进程只读一次。
+
+        模板是第一次用到才读盘。开打后的第一轮识别要拿全部角色的头像逐个比对，碰上读盘会超过 1 秒；
+        而指令里的状态条件默认只认最近 1 秒内的识别结果，第一轮的结果等于作废，要到第二轮才出第一个动作。
+        加载指令时游戏还在读条，放在这里读盘不占战斗时间。
+        预读只是提速：个别模板读失败不影响开打，识别时用到它会再读一次。
+        """
+        if self._battle_template_preloaded:
+            return
+        future_list: list[Future] = []
+        for sub_dir in PRELOAD_TEMPLATE_SUB_DIRS:
+            sub_dir_path = Path(get_template_sub_dir_path(sub_dir))
+            if not sub_dir_path.is_dir():
+                continue
+            for template_dir in sub_dir_path.iterdir():
+                if template_dir.is_dir():
+                    future_list.append(_battle_state_check_executor.submit(
+                        self.ctx.template_loader.get_template, sub_dir, template_dir.name))
+        for future in future_list:
+            try:
+                future.result()
+            except Exception:
+                log.error('预读战斗模板失败', exc_info=True)
+        self._battle_template_preloaded = True
 
     def start_auto_battle(self) -> None:
         """
