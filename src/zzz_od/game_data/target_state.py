@@ -200,4 +200,23 @@ DETECTION_TASKS: List[DetectionTask] = [
             ),
         ],
     ),
+    # 任务5: 敌人异常状态图标 右上角首领血条下方、头像左侧 异常触发后出现 持续时间结束消失
+    # 悬浮血条旁的圆形积蓄槽跟着首领移动、会出画面，所以认位置固定的图标。普通敌人没有这条血条，读不到。
+    # 图标消失时清除状态，配置里用 [目标-异常-XX, 0, 1] 判断敌人当前是否处于该异常。
+    # 同一任务内命中一个即停，可能同时存在的异常要各开一个任务。
+    DetectionTask(
+        task_id="abnormal_icon_wind",
+        pipeline_name=None,
+        area_name="首领异常状态",
+        interval=0.2,
+        is_async=True,
+        state_definitions=[
+            TargetStateDef(
+                "目标-异常-风化",
+                TargetCheckWay.TEMPLATE_MATCH_MULTI,
+                {"template_name": "target_state/abnormal_wind", "threshold": 0.8},
+                clear_on_miss=True,
+            ),
+        ],
+    ),
 ]

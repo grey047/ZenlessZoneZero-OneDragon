@@ -1,0 +1,8 @@
+sub_dir: agent_state
+template_id: sunbringer_special_ultimate_3_1
+template_name: 角色状态-挽昼-特殊终结技-31
+template_shape: circle
+auto_mask: true
+point_list:
+- 1778, 826
+- 1778, 793

@@ -1,0 +1,8 @@
+sub_dir: target_state
+template_id: abnormal_wind
+template_name: 异常状态-风化
+template_shape: circle
+auto_mask: true
+point_list:
+- 1668, 102
+- 1676, 102

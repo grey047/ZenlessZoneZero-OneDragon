@@ -427,6 +427,13 @@
     - 52
     - 1837
     - 99
+  - area_name: 首领异常状态
+    area_type: none
+    pc_rect:
+    - 1400
+    - 84
+    - 1690
+    - 122
 - screen_id: battle_menu
   screen_name: 战斗-菜单
   pc_alt: false

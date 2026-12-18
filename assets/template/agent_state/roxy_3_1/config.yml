@@ -1,0 +1,12 @@
+sub_dir: agent_state
+template_id: roxy_3_1
+template_name: 角色状态-洛克茜-风能-31
+template_shape: multi_rect
+auto_mask: true
+point_list:
+- 146, 125
+- 158, 136
+- 171, 125
+- 183, 136
+- 196, 125
+- 208, 136

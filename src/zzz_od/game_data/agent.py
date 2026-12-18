@@ -587,7 +587,14 @@ class AgentEnum(Enum):
                                      max_length=100, min_value_trigger_state=5),
                    ])
 
-    ROXY = Agent('roxy', '洛克茜', RareTypeEnum.S, AgentTypeEnum.STUN, DmgTypeEnum.WIND, ['roxy'])
+    ROXY = Agent('roxy', '洛克茜', RareTypeEnum.S, AgentTypeEnum.STUN, DmgTypeEnum.WIND, ['roxy'],
+                 state_list=[
+                     # 头像下方三格风能，亮着的格子中间是红色。只有前台位置的模板，在后台时读数恒为 0
+                     AgentStateDef('洛克茜-风能', AgentStateCheckWay.COLOR_RANGE_CONNECT,
+                                   template_id='roxy',
+                                   hsv_color=(0, 255, 255), hsv_color_diff=(12, 125, 145),
+                                   connect_cnt=30, min_value_trigger_state=0)
+                 ])
 
     PHOENIX = Agent('phoenix', '菲欧妮', RareTypeEnum.S, AgentTypeEnum.ANOMALY, DmgTypeEnum.FIRE, ['phoenix', 'phoenix_daydream_complex', 'phoenix_the_illness_called_life'],
                     state_list=[AgentStateDef('菲欧妮-燔焰', AgentStateCheckWay.FOREGROUND_COLOR_RANGE_LENGTH,
@@ -618,7 +625,12 @@ class AgentEnum(Enum):
                            AgentStateDef('挽昼-残痕', AgentStateCheckWay.COLOR_RANGE_CONNECT,
                                          template_id='sunbringer_scar',
                                          hsv_color=(179, 255, 255), hsv_color_diff=(30, 120, 50),
-                                         connect_cnt=5, min_value_trigger_state=0)
+                                         connect_cnt=5, min_value_trigger_state=0),
+                           # 手上有愿核时终结技按钮换成爪形图案，按图案和普通终结技区分：1=特殊终结技亮着 0=不是
+                           # 阈值：爪形图案的相似度约 0.9 以上，普通终结技、没亮、队友的图标和过场画面都不到 0.6（样本是 720p 录屏放大的）
+                           AgentStateDef('挽昼-特殊终结技', AgentStateCheckWay.TEMPLATE_FOUND,
+                                         template_id='sunbringer_special_ultimate',
+                                         template_threshold=0.8),
                        ])
 
     ROBIN = Agent('robin', '知更鸟', RareTypeEnum.S, AgentTypeEnum.DEFENSE, DmgTypeEnum.ETHER,
